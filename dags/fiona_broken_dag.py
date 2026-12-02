@@ -10,7 +10,7 @@ from airflow.sdk import dag, task
  
 @dag(
     dag_id="fiona_broken_dag",
-    schedule_interval="@daily",  # Airflow 2 style -> error in Airflow 3
+    schedule="@daily",  # Airflow 2 style -> error in Airflow 3
     start_date=pendulum.datetime(2026, 11, 1, tz="UTC"),
     catchup=False,
     tags=["demo", "fiona"],
